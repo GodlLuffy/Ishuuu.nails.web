@@ -109,10 +109,10 @@ export function LightboxModal({ item, onClose }: LightboxModalProps) {
               {item.linkedProduct ? (
                 <Link
                   href={`/shop/${item.linkedProduct.slug}`}
-                  className="w-full bg-white hover:bg-[#FAF8F6] border border-[#1F1A18] text-[#1F1A18] py-3 rounded-full font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors"
+                  className="w-full bg-white hover:bg-[#FAF8F6] border border-[#1F1A18] text-[#1F1A18] px-5 py-3 rounded-full font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2.5 text-center leading-snug transition-colors"
                 >
-                  <ShoppingBag className="w-4 h-4" />
-                  <span>Shop Matching Set ({item.linkedProduct.name})</span>
+                  <ShoppingBag className="w-4 h-4 flex-shrink-0" />
+                  <span className="min-w-0">Shop Matching Set ({item.linkedProduct.name})</span>
                 </Link>
               ) : (
                 <Link
