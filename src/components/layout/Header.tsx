@@ -27,11 +27,10 @@ const NAV_LINKS = [
   { label: 'Home', href: '/', match: (p: string) => p === '/' },
   { label: 'Shop Nails', href: '/shop', match: (p: string, f: string | null, c: string | null) => p === '/shop' && f !== 'new' && c !== 'Combo Kits' },
   { label: 'New Launches', href: '/shop?filter=new', dot: true, match: (p: string, f: string | null) => p === '/shop' && f === 'new' },
-  { label: 'Portfolio', href: '/portfolio', match: (p: string) => p === '/portfolio' },
   { label: 'Combos', href: '/shop?category=Combo+Kits', match: (p: string, _f: string | null, c: string | null) => p === '/shop' && c === 'Combo Kits' },
   { label: 'Book / Consult', href: '/book', highlight: true, match: (p: string) => p === '/book' },
   { label: 'Track Order', href: '/track', match: (p: string) => p === '/track' },
-  { label: 'About', href: '/#about', match: () => false },
+  { label: 'About', href: '/portfolio', match: (p: string) => p === '/portfolio' },
 ];
 
 function DesktopNavLinks() {
@@ -328,13 +327,6 @@ export function Header() {
                   <span className="text-[10px] bg-[#C5A059] text-white px-2 py-0.5 rounded-full">New</span>
                 </Link>
                 <Link
-                  href="/portfolio"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="hover:text-[#C5A059] transition-colors py-2 border-b border-[#E8DDD7]/40"
-                >
-                  Lookbook / Portfolio
-                </Link>
-                <Link
                   href="/shop?category=Combo+Kits"
                   onClick={() => setMobileMenuOpen(false)}
                   className="hover:text-[#C5A059] transition-colors py-2 border-b border-[#E8DDD7]/40"
@@ -357,11 +349,11 @@ export function Header() {
                   Track Order
                 </Link>
                 <Link
-                  href="/#about"
+                  href="/portfolio"
                   onClick={() => setMobileMenuOpen(false)}
                   className="hover:text-[#C5A059] transition-colors py-2 border-b border-[#E8DDD7]/40"
                 >
-                  About Us
+                  About
                 </Link>
                 <Link
                   href="/login"
