@@ -23,6 +23,10 @@ import { useCartStore, useWishlistStore } from '@/lib/store';
 import { formatPrice, calculateDiscount } from '@/lib/utils';
 import { ProductCard } from '@/components/home/ProductCard';
 import { SizeGuideModal } from '@/components/shop/SizeGuideModal';
+import ScrubField from '@/components/reactbits/ScrubField';
+import SlideCommit from '@/components/reactbits/SlideCommit';
+import PulseHeart from '@/components/reactbits/PulseHeart';
+import PeekRating from '@/components/reactbits/PeekRating';
 
 interface Review {
   id: string;
@@ -199,14 +203,21 @@ export function ProductDetailClient({
                 </span>
               )}
 
-              <button
-                onClick={() => toggleItem(product.id)}
-                className={`absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center transition-all ${
-                  inWishlist ? 'bg-[#C5A059] text-white' : 'bg-white/80 hover:bg-white text-[#1F1A18] shadow-md'
-                }`}
-              >
-                <Heart className={`w-5 h-5 ${inWishlist ? 'fill-white' : ''}`} />
-              </button>
+              <div className="absolute top-4 right-4 z-10">
+                <PulseHeart
+                  liked={inWishlist}
+                  onChange={() => toggleItem(product.id)}
+                  showCount={false}
+                  icon="heart"
+                  size={22}
+                  corner={999}
+                  likedColor="#C5A059"
+                  idleColor="#1F1A18"
+                  pillColor="#FAF8F6"
+                  textColor="#1F1A18"
+                  label="Add to Wishlist"
+                />
+              </div>
             </div>
 
             {/* Thumbnails Strip */}
@@ -377,63 +388,52 @@ export function ProductDetailClient({
                     ))}
                   </div>
 
-                  {/* Custom Sizing Millimeter Inputs */}
+                  {/* Custom Sizing Millimeter Inputs (ScrubField: drag or tap to type) */}
                   {selectedSize === 'Custom' && (
-                    <div className="mt-3 p-4 bg-white rounded-2xl border border-[#C5A059]/40 space-y-2">
-                      <p className="text-[11px] text-[#1F1A18] font-semibold">
-                        Enter millimeter (mm) width for each finger:
-                      </p>
-                      <div className="grid grid-cols-5 gap-2">
-                        <div>
-                          <label className="text-[9px] text-[#8A7F7A] uppercase block">Thumb</label>
-                          <input
-                            type="text"
-                            placeholder="16"
-                            value={customSizes.thumb}
-                            onChange={(e) => setCustomSizes({ ...customSizes, thumb: e.target.value })}
-                            className="w-full text-center text-xs p-1.5 border border-[#E8DDD7] rounded-lg focus:border-[#C5A059] outline-none"
-                          />
-                        </div>
-                        <div>
-                          <label className="text-[9px] text-[#8A7F7A] uppercase block">Index</label>
-                          <input
-                            type="text"
-                            placeholder="13"
-                            value={customSizes.index}
-                            onChange={(e) => setCustomSizes({ ...customSizes, index: e.target.value })}
-                            className="w-full text-center text-xs p-1.5 border border-[#E8DDD7] rounded-lg focus:border-[#C5A059] outline-none"
-                          />
-                        </div>
-                        <div>
-                          <label className="text-[9px] text-[#8A7F7A] uppercase block">Middle</label>
-                          <input
-                            type="text"
-                            placeholder="14"
-                            value={customSizes.middle}
-                            onChange={(e) => setCustomSizes({ ...customSizes, middle: e.target.value })}
-                            className="w-full text-center text-xs p-1.5 border border-[#E8DDD7] rounded-lg focus:border-[#C5A059] outline-none"
-                          />
-                        </div>
-                        <div>
-                          <label className="text-[9px] text-[#8A7F7A] uppercase block">Ring</label>
-                          <input
-                            type="text"
-                            placeholder="12"
-                            value={customSizes.ring}
-                            onChange={(e) => setCustomSizes({ ...customSizes, ring: e.target.value })}
-                            className="w-full text-center text-xs p-1.5 border border-[#E8DDD7] rounded-lg focus:border-[#C5A059] outline-none"
-                          />
-                        </div>
-                        <div>
-                          <label className="text-[9px] text-[#8A7F7A] uppercase block">Pinky</label>
-                          <input
-                            type="text"
-                            placeholder="9"
-                            value={customSizes.pinky}
-                            onChange={(e) => setCustomSizes({ ...customSizes, pinky: e.target.value })}
-                            className="w-full text-center text-xs p-1.5 border border-[#E8DDD7] rounded-lg focus:border-[#C5A059] outline-none"
-                          />
-                        </div>
+                    <div className="mt-3 p-4 bg-white rounded-2xl border border-[#C5A059]/40 space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-[11px] text-[#1F1A18] font-semibold">
+                          Drag or tap to set millimeter (mm) width:
+                        </p>
+                        <span className="text-[10px] text-[#8A7F7A]">6–22 mm</span>
+                      </div>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                        {[
+                          { key: 'thumb' as const, label: 'Thumb', def: 16 },
+                          { key: 'index' as const, label: 'Index', def: 13 },
+                          { key: 'middle' as const, label: 'Middle', def: 14 },
+                          { key: 'ring' as const, label: 'Ring', def: 12 },
+                          { key: 'pinky' as const, label: 'Pinky', def: 9 },
+                        ].map((finger) => {
+                          const parsed = parseFloat(customSizes[finger.key]);
+                          const numericVal = Number.isNaN(parsed) ? finger.def : parsed;
+                          return (
+                            <ScrubField
+                              key={finger.key}
+                              label={finger.label}
+                              suffix="mm"
+                              value={numericVal}
+                              defaultValue={finger.def}
+                              min={6}
+                              max={22}
+                              step={0.5}
+                              size="md"
+                              sensitivity={4}
+                              showDelta
+                              showDirty
+                              showFill
+                              accent="#1F1A18"
+                              chipColor="#FAF8F6"
+                              className="!w-full"
+                              onChange={(val) =>
+                                setCustomSizes((prev) => ({
+                                  ...prev,
+                                  [finger.key]: String(val),
+                                }))
+                              }
+                            />
+                          );
+                        })}
                       </div>
                     </div>
                   )}
@@ -444,7 +444,7 @@ export function ProductDetailClient({
 
             {/* Quantity & Add to Cart Controls */}
             <div className="pt-4 border-t border-[#E8DDD7] space-y-3">
-              <div className="flex gap-4">
+              <div className="flex flex-wrap items-center gap-3">
                 {/* Quantity */}
                 <div className="flex items-center border border-[#E8DDD7] rounded-full bg-white px-3 py-2">
                   <button
@@ -467,11 +467,27 @@ export function ProductDetailClient({
                 {/* Primary Add to Cart */}
                 <button
                   onClick={handleAddToCart}
-                  className="flex-1 bg-[#1F1A18] hover:bg-[#C5A059] text-white py-3.5 px-6 rounded-full font-semibold text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-colors shadow-lg hover:shadow-xl"
+                  className="flex-1 min-w-[180px] bg-[#1F1A18] hover:bg-[#C5A059] text-white py-3.5 px-6 rounded-full font-semibold text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-colors shadow-lg hover:shadow-xl"
                 >
                   <ShoppingBag className="w-4 h-4" />
                   <span>Add To Bag • {formatPrice(product.price * quantity)}</span>
                 </button>
+              </div>
+
+              {/* Tactile Slide-to-Add Control */}
+              <div className="flex justify-center sm:justify-start pt-1">
+                <SlideCommit
+                  label={`Slide to Add • ${formatPrice(product.price * quantity)}`}
+                  doneLabel="Added to Bag"
+                  onConfirm={handleAddToCart}
+                  trackColor="#1F1A18"
+                  handleColor="#FAF8F6"
+                  successColor="#C5A059"
+                  width={290}
+                  height={48}
+                  radius={24}
+                  holdMs={1200}
+                />
               </div>
 
               {/* Custom Sizing Consultation Link */}
@@ -624,18 +640,19 @@ export function ProductDetailClient({
                   {/* Rating Selector */}
                   <div>
                     <label className="text-xs font-semibold text-[#1F1A18] block mb-1">Your Rating</label>
-                    <div className="flex gap-1 text-[#C5A059]">
-                      {[1, 2, 3, 4, 5].map((star) => (
-                        <button
-                          key={star}
-                          type="button"
-                          onClick={() => setReviewRating(star)}
-                          className="p-1 hover:scale-110 transition-transform"
-                        >
-                          <Star className={`w-5 h-5 ${star <= reviewRating ? 'fill-[#C5A059]' : 'text-gray-300'}`} />
-                        </button>
-                      ))}
-                    </div>
+                    <PeekRating
+                      value={reviewRating}
+                      onChange={setReviewRating}
+                      count={5}
+                      shape="star"
+                      labels={['Poor', 'Fair', 'Good', 'Great', 'Obsessed']}
+                      activeColor="#C5A059"
+                      idleColor="#D6CFC9"
+                      tipColor="#1F1A18"
+                      tipTextColor="#FAF8F6"
+                      size={26}
+                      allowClear={false}
+                    />
                   </div>
 
                   {/* Name Input */}
