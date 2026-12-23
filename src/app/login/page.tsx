@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { signIn } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
-import { Sparkles, Mail, Lock, User, Phone, ArrowRight, AlertCircle, Check, ShieldCheck } from 'lucide-react';
+import { Sparkles, Mail, Lock, User, Phone, ArrowLeft, ArrowRight, AlertCircle, Check, ShieldCheck } from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -97,7 +97,16 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-112px)] bg-[#FAF8F6] py-8 sm:py-12 px-4 flex items-center justify-center">
+    <div className="min-h-screen bg-[#FAF8F6] py-6 sm:py-10 px-4 flex flex-col items-center justify-center">
+      <div className="w-full max-w-5xl mb-4 flex items-center justify-start">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 bg-white hover:bg-[#F3E8E2] text-[#1F1A18] border border-[#E8DDD7] px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider shadow-xs transition-colors"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>Go Back</span>
+        </Link>
+      </div>
       <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 bg-white rounded-3xl overflow-hidden border border-[#E8DDD7] shadow-2xl">
         {/* Left Split Editorial Panel (Desktop) */}
         <div className="hidden lg:flex lg:col-span-6 relative flex-col justify-between p-10 bg-[#1F1A18] text-white overflow-hidden">

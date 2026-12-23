@@ -9,7 +9,7 @@ import { YouTubeIcon } from '@/components/icons/YouTubeIcon';
 
 export function Footer() {
   const pathname = usePathname();
-  if (pathname?.startsWith('/admin')) return null;
+  if (pathname?.startsWith('/admin') || pathname === '/login') return null;
 
   return (
     <footer className="bg-[#1F1A18] text-white/80 py-16 border-t border-[#3D3533] relative">

@@ -90,6 +90,7 @@ function DesktopNavLinks() {
 
 export function Header() {
   const router = useRouter();
+  const pathname = usePathname();
   const [announcementIndex, setAnnouncementIndex] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -116,6 +117,8 @@ export function Header() {
       router.push(`/shop?search=${encodeURIComponent(searchQuery.trim())}`);
     }
   };
+
+  if (pathname === '/login') return null;
 
   return (
     <>
