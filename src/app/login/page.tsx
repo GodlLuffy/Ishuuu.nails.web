@@ -2,12 +2,13 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { signIn } from 'next-auth/react';
+import { signIn, signOut, useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
-import { Sparkles, Mail, Lock, User, Phone, ArrowLeft, ArrowRight, AlertCircle, Check, ShieldCheck } from 'lucide-react';
+import { Sparkles, Mail, Lock, User, Phone, ArrowLeft, ArrowRight, AlertCircle, Check, ShieldCheck, LogOut, LayoutDashboard, ShoppingBag } from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
+  const { data: session, status } = useSession();
   const [tab, setTab] = useState<'login' | 'register'>('login');
 
   // Form states
@@ -120,7 +121,65 @@ export default function LoginPage() {
 
         {/* Right Split Auth Form Panel */}
         <div className="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-center space-y-6">
-          {/* Header */}
+          {status === 'loading' ? (
+            <div className="py-12 text-center text-xs text-[#8A7F7A]">Checking session...</div>
+          ) : session?.user ? (
+            <div className="space-y-6">
+              <div className="text-center lg:text-left space-y-1">
+                <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.25em] text-[#C5A059]">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Signed In</span>
+                </div>
+                <h1 className="font-serif text-2xl sm:text-3xl text-[#1F1A18] font-normal">
+                  {session.user.name || 'Sleek & Polish Member'}
+                </h1>
+                <p className="text-xs text-[#8A7F7A] font-light">{session.user.email}</p>
+              </div>
+
+              <div className="p-4 rounded-2xl bg-[#FAF8F6] border border-[#E8DDD7] flex items-center justify-between">
+                <div>
+                  <p className="text-[10px] uppercase tracking-widest text-[#8A7F7A] font-semibold">Account Role</p>
+                  <p className="text-xs font-bold text-[#1F1A18] mt-0.5">
+                    {session.user.role === 'ADMIN' ? 'Administrator' : 'Customer'}
+                  </p>
+                </div>
+                <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#C5A059]/15 text-[#8F6F2E]">
+                  Active
+                </span>
+              </div>
+
+              <div className="space-y-2.5">
+                {session.user.role === 'ADMIN' && (
+                  <Link
+                    href="/admin"
+                    className="w-full bg-[#1F1A18] hover:bg-[#C5A059] text-white py-3.5 rounded-full font-semibold text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-colors shadow-md"
+                  >
+                    <LayoutDashboard className="w-4 h-4" />
+                    <span>Open Admin Panel</span>
+                  </Link>
+                )}
+
+                <Link
+                  href="/shop"
+                  className="w-full bg-white hover:bg-[#F3E8E2] text-[#1F1A18] border border-[#E8DDD7] py-3.5 rounded-full font-semibold text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-colors"
+                >
+                  <ShoppingBag className="w-4 h-4" />
+                  <span>Browse Nail Sets</span>
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={() => signOut({ callbackUrl: '/login' })}
+                  className="w-full bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 py-3.5 rounded-full font-semibold text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                >
+                  <LogOut className="w-4 h-4" />
+                  <span>Log Out / Sign Out</span>
+                </button>
+              </div>
+            </div>
+          ) : (
+            <>
+              {/* Header */}
           <div className="text-center lg:text-left">
             <div className="inline-flex lg:hidden items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.25em] text-[#C5A059] mb-1">
               <Sparkles className="w-3.5 h-3.5" />
@@ -322,6 +381,8 @@ export default function LoginPage() {
               </button>
             </div>
           </div>
+            </>
+          )}
         </div>
       </div>
     </div>
