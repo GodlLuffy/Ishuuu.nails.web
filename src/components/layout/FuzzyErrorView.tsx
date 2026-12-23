@@ -21,7 +21,7 @@ export function FuzzyErrorView({
   showLogin = false,
 }: FuzzyErrorViewProps) {
   return (
-    <div className="min-h-[75vh] bg-[#FAF8F6] flex items-center justify-center px-4 py-16">
+    <div className="fixed inset-0 z-[100] min-h-[100dvh] bg-[#FAF8F6] flex items-center justify-center px-4 py-12 overflow-y-auto">
       <div className="max-w-lg w-full text-center space-y-5">
         <div className="flex justify-center overflow-hidden">
           <FuzzyText
