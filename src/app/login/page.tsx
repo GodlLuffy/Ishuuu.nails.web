@@ -97,28 +97,24 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-[#F3E8E2] via-[#FAF8F6] to-[#EFE4D8] py-6 sm:py-10 px-4 flex flex-col items-center justify-center">
-      {/* Subtle Luxury Ambient Background */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          backgroundImage: 'radial-gradient(rgba(31, 26, 24, 0.06) 1px, transparent 1px)',
-          backgroundSize: '24px 24px',
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#C5A059]/20 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -right-24 w-[28rem] h-[28rem] rounded-full bg-[#E8C5B8]/40 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[36rem] h-[36rem] rounded-full bg-[#D4B87A]/10 blur-3xl"
-      />
+    <div className="relative min-h-screen overflow-hidden bg-[#1F1A18] py-6 sm:py-10 px-4 flex flex-col items-center justify-center">
+      {/* Looping Background Video */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        {/* Fallback poster while video loads */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/products/nails11.1.jpg"
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover scale-105 opacity-40"
+        />
+        <iframe
+          src="https://www.youtube.com/embed/2opAvj1bMRE?autoplay=1&mute=1&loop=1&playlist=2opAvj1bMRE&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&disablekb=1"
+          title="Sleek & Polish Background Video"
+          allow="autoplay; encrypted-media"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[177.78vh] min-w-full h-[56.25vw] min-h-full border-0 opacity-65"
+        />
+        <div className="absolute inset-0 bg-[#1F1A18]/45 backdrop-blur-[2px]" />
+      </div>
 
       <div className="relative z-10 w-full max-w-5xl mb-4 flex items-center justify-start">
         <Link
