@@ -464,18 +464,7 @@ export function ProductDetailClient({
                   </button>
                 </div>
 
-                {/* Primary Add to Cart */}
-                <button
-                  onClick={handleAddToCart}
-                  className="flex-1 min-w-[180px] bg-[#1F1A18] hover:bg-[#C5A059] text-white py-3.5 px-6 rounded-full font-semibold text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-colors shadow-lg hover:shadow-xl"
-                >
-                  <ShoppingBag className="w-4 h-4" />
-                  <span>Add To Bag • {formatPrice(product.price * quantity)}</span>
-                </button>
-              </div>
-
-              {/* Tactile Slide-to-Add Control */}
-              <div className="flex justify-center sm:justify-start pt-1">
+                {/* Tactile Slide-to-Add Control */}
                 <SlideCommit
                   label={`Slide to Add • ${formatPrice(product.price * quantity)}`}
                   doneLabel="Added to Bag"
@@ -483,7 +472,7 @@ export function ProductDetailClient({
                   trackColor="#1F1A18"
                   handleColor="#FAF8F6"
                   successColor="#C5A059"
-                  width={290}
+                  width={260}
                   height={48}
                   radius={24}
                   holdMs={1200}
