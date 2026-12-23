@@ -7,11 +7,11 @@ import { Sparkles, ArrowRight } from 'lucide-react';
 
 const HERO_GALLERY = [
   {
-    id: 'leopard',
-    label: 'Wild Leopard',
-    subtitle: '3D Gold Cuffs • ₹1,499',
-    image: '/images/products/leopard-rose-gold-2.jpg',
-    href: '/shop/leopard-rose-gold-cuff-set',
+    id: 'mocha',
+    label: 'Mocha Cat-Eye',
+    subtitle: '3D Gold Cuff • Salon Gel',
+    image: '/images/products/nails11.1.jpg',
+    href: '/shop',
   },
   {
     id: 'gold',
@@ -67,7 +67,7 @@ export function HeroBanner() {
         </p>
 
         {/* Opened Photograph Stage Above the Resting Row */}
-        <div className="relative w-full max-w-sm sm:max-w-md lg:max-w-lg h-[260px] sm:h-[320px] lg:h-[350px] mt-6 mb-4 flex items-center justify-center">
+        <div className="relative w-[300px] h-[300px] sm:w-[340px] sm:h-[340px] lg:w-[380px] lg:h-[380px] mt-6 mb-4 flex items-center justify-center">
           <AnimatePresence mode="wait">
             <motion.div
               key={current.id}
