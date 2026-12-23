@@ -97,17 +97,39 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F6] py-6 sm:py-10 px-4 flex flex-col items-center justify-center">
-      <div className="w-full max-w-5xl mb-4 flex items-center justify-start">
+    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-[#F3E8E2] via-[#FAF8F6] to-[#EFE4D8] py-6 sm:py-10 px-4 flex flex-col items-center justify-center">
+      {/* Subtle Luxury Ambient Background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage: 'radial-gradient(rgba(31, 26, 24, 0.06) 1px, transparent 1px)',
+          backgroundSize: '24px 24px',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#C5A059]/20 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 -right-24 w-[28rem] h-[28rem] rounded-full bg-[#E8C5B8]/40 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[36rem] h-[36rem] rounded-full bg-[#D4B87A]/10 blur-3xl"
+      />
+
+      <div className="relative z-10 w-full max-w-5xl mb-4 flex items-center justify-start">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 bg-white hover:bg-[#F3E8E2] text-[#1F1A18] border border-[#E8DDD7] px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider shadow-xs transition-colors"
+          className="inline-flex items-center gap-2 bg-white/90 backdrop-blur-md hover:bg-[#F3E8E2] text-[#1F1A18] border border-[#E8DDD7] px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider shadow-xs transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Go Back</span>
         </Link>
       </div>
-      <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 bg-white rounded-3xl overflow-hidden border border-[#E8DDD7] shadow-2xl">
+      <div className="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 bg-white rounded-3xl overflow-hidden border border-[#E8DDD7] shadow-2xl">
         {/* Left Split Photo Panel (Desktop) */}
         <div className="hidden lg:block lg:col-span-6 relative bg-[#F3E8E2] overflow-hidden min-h-[540px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
