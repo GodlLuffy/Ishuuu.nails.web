@@ -97,35 +97,17 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#1F1A18] py-6 sm:py-10 px-4 flex flex-col items-center justify-center">
-      {/* Looping Background Video */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        {/* Fallback poster while video loads */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/products/nails11.1.jpg"
-          alt=""
-          className="absolute inset-0 w-full h-full object-cover scale-105 opacity-40"
-        />
-        <iframe
-          src="https://www.youtube.com/embed/2opAvj1bMRE?autoplay=1&mute=1&loop=1&playlist=2opAvj1bMRE&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&disablekb=1"
-          title="Sleek & Polish Background Video"
-          allow="autoplay; encrypted-media"
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[177.78vh] min-w-full h-[56.25vw] min-h-full border-0 opacity-65"
-        />
-        <div className="absolute inset-0 bg-[#1F1A18]/45 backdrop-blur-[2px]" />
-      </div>
-
-      <div className="relative z-10 w-full max-w-5xl mb-4 flex items-center justify-start">
+    <div className="min-h-screen bg-[#FAF8F6] py-6 sm:py-10 px-4 flex flex-col items-center justify-center">
+      <div className="w-full max-w-5xl mb-4 flex items-center justify-start">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 bg-white/90 backdrop-blur-md hover:bg-[#F3E8E2] text-[#1F1A18] border border-[#E8DDD7] px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider shadow-xs transition-colors"
+          className="inline-flex items-center gap-2 bg-white hover:bg-[#F3E8E2] text-[#1F1A18] border border-[#E8DDD7] px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider shadow-xs transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Go Back</span>
         </Link>
       </div>
-      <div className="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 bg-white rounded-3xl overflow-hidden border border-[#E8DDD7] shadow-2xl">
+      <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 bg-white rounded-3xl overflow-hidden border border-[#E8DDD7] shadow-2xl">
         {/* Left Split Photo Panel (Desktop) */}
         <div className="hidden lg:block lg:col-span-6 relative bg-[#F3E8E2] overflow-hidden min-h-[540px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
