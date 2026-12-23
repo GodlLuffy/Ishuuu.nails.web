@@ -2,11 +2,15 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Mail, Heart, ArrowUpRight, ShieldCheck, Sparkles, Send } from 'lucide-react';
 import { InstagramIcon } from '@/components/icons/InstagramIcon';
 import { YouTubeIcon } from '@/components/icons/YouTubeIcon';
 
 export function Footer() {
+  const pathname = usePathname();
+  if (pathname?.startsWith('/admin')) return null;
+
   return (
     <footer className="bg-[#1F1A18] text-white/80 py-16 border-t border-[#3D3533] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
