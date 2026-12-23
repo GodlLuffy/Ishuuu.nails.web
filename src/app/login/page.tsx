@@ -1,9 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { signIn } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
-import { Sparkles, Mail, Lock, User, Phone, ArrowRight, AlertCircle, Check } from 'lucide-react';
+import { Sparkles, Mail, Lock, User, Phone, ArrowRight, AlertCircle, Check, ShieldCheck } from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -18,11 +19,18 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
-  // Quick autofill for Admin
+  const handleAutofillCustomer = () => {
+    setEmail('priya@example.com');
+    setPassword('Customer@123');
+    setTab('login');
+    setError(null);
+  };
+
   const handleAutofillAdmin = () => {
     setEmail('admin@sleekpolishbyish.com');
     setPassword('Admin@123');
     setTab('login');
+    setError(null);
   };
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -40,7 +48,6 @@ export default function LoginPage() {
       if (res?.error) {
         setError('Invalid email or password. Please try again.');
       } else {
-        // If admin email, redirect to admin, else home
         if (email.toLowerCase().includes('admin')) {
           router.push('/admin');
         } else {
@@ -69,7 +76,6 @@ export default function LoginPage() {
 
       if (res.ok) {
         setSuccessMsg('Account created successfully! Signing you in...');
-        // Auto login
         const loginRes = await signIn('credentials', {
           email: email.trim().toLowerCase(),
           password,
@@ -91,186 +97,256 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F6] py-16 flex items-center justify-center px-4">
-      <div className="w-full max-w-md bg-white rounded-3xl p-8 sm:p-10 border border-[#E8DDD7] shadow-xl space-y-6">
-        
-        {/* Brand / Title */}
-        <div className="text-center">
-          <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.25em] text-[#C5A059] mb-1">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Sleek Polish Club</span>
+    <div className="min-h-[calc(100vh-112px)] bg-[#FAF8F6] py-8 sm:py-12 px-4 flex items-center justify-center">
+      <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 bg-white rounded-3xl overflow-hidden border border-[#E8DDD7] shadow-2xl">
+        {/* Left Split Editorial Panel (Desktop) */}
+        <div className="hidden lg:flex lg:col-span-6 relative flex-col justify-between p-10 bg-[#1F1A18] text-white overflow-hidden">
+          {/* Background Nail Photography */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/products/nails11.1.jpg"
+            alt="Sleek & Polish handcrafted press-on nails"
+            className="absolute inset-0 w-full h-full object-cover opacity-55"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1F1A18] via-[#1F1A18]/55 to-[#1F1A18]/35" />
+
+          <div className="relative z-10 flex items-center justify-between">
+            <Link href="/" className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 text-[10px] font-bold uppercase tracking-[0.22em] text-[#E6C78B]">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Sleek Polish Club</span>
+            </Link>
           </div>
-          <h1 className="font-serif text-3xl text-[#1F1A18] font-normal">
-            {tab === 'login' ? 'Sign In to Your Account' : 'Create an Account'}
-          </h1>
-          <p className="text-xs text-[#8A7F7A] mt-1 font-light">
-            Track orders, save favorite sets, and unlock custom sizing history.
-          </p>
-        </div>
 
-        {/* Tab Switcher */}
-        <div className="grid grid-cols-2 p-1 bg-[#FAF8F6] rounded-2xl border border-[#E8DDD7]">
-          <button
-            type="button"
-            onClick={() => { setTab('login'); setError(null); }}
-            className={`py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all ${
-              tab === 'login' ? 'bg-[#1F1A18] text-white shadow-sm' : 'text-[#8A7F7A]'
-            }`}
-          >
-            Sign In
-          </button>
-          <button
-            type="button"
-            onClick={() => { setTab('register'); setError(null); }}
-            className={`py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all ${
-              tab === 'register' ? 'bg-[#1F1A18] text-white shadow-sm' : 'text-[#8A7F7A]'
-            }`}
-          >
-            Register
-          </button>
-        </div>
-
-        {/* Error / Success Alerts */}
-        {error && (
-          <div className="p-3.5 bg-red-50 border border-red-200 text-red-700 rounded-xl flex items-center gap-2 text-xs">
-            <AlertCircle className="w-4 h-4 flex-shrink-0" />
-            <span>{error}</span>
-          </div>
-        )}
-
-        {successMsg && (
-          <div className="p-3.5 bg-green-50 border border-green-200 text-green-700 rounded-xl flex items-center gap-2 text-xs">
-            <Check className="w-4 h-4 flex-shrink-0" />
-            <span>{successMsg}</span>
-          </div>
-        )}
-
-        {/* Login Form */}
-        {tab === 'login' ? (
-          <form onSubmit={handleLogin} className="space-y-4">
-            <div>
-              <label className="text-xs font-semibold text-[#1F1A18] block mb-1">Email Address</label>
-              <div className="relative">
-                <input
-                  type="email"
-                  required
-                  placeholder="admin@sleekpolishbyish.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-[#FAF8F6] border border-[#E8DDD7] rounded-xl px-4 py-2.5 pl-10 text-xs text-[#1F1A18] focus:border-[#C5A059] outline-none"
-                />
-                <Mail className="w-4 h-4 text-[#8A7F7A] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <div className="relative z-10 space-y-5">
+            <h2 className="font-serif text-4xl font-normal leading-tight text-white">
+              Wearable Nail Couture,{' '}
+              <span className="italic font-light text-[#E6C78B]">Tailored to You.</span>
+            </h2>
+            <p className="text-sm text-white/80 font-light leading-relaxed max-w-md">
+              Sign in to track your handcrafted orders, save your favorite nail sets, and keep your custom millimeter measurements ready.
+            </p>
+            <div className="pt-3 border-t border-white/15 grid grid-cols-3 gap-3 text-xs text-white/85">
+              <div>
+                <p className="font-semibold text-[#E6C78B]">3x</p>
+                <p className="text-[11px] text-white/70">Reusable Gel</p>
+              </div>
+              <div>
+                <p className="font-semibold text-[#E6C78B]">mm Fit</p>
+                <p className="text-[11px] text-white/70">Custom Sizing</p>
+              </div>
+              <div>
+                <p className="font-semibold text-[#E6C78B]">SLEEK10</p>
+                <p className="text-[11px] text-white/70">10% First Set</p>
               </div>
             </div>
+          </div>
+        </div>
 
-            <div>
-              <label className="text-xs font-semibold text-[#1F1A18] block mb-1">Password</label>
-              <div className="relative">
-                <input
-                  type="password"
-                  required
-                  placeholder="••••••••"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-[#FAF8F6] border border-[#E8DDD7] rounded-xl px-4 py-2.5 pl-10 text-xs text-[#1F1A18] focus:border-[#C5A059] outline-none"
-                />
-                <Lock className="w-4 h-4 text-[#8A7F7A] absolute left-3.5 top-1/2 -translate-y-1/2" />
-              </div>
+        {/* Right Split Auth Form Panel */}
+        <div className="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-center space-y-6">
+          {/* Header */}
+          <div className="text-center lg:text-left">
+            <div className="inline-flex lg:hidden items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.25em] text-[#C5A059] mb-1">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Sleek Polish Club</span>
             </div>
+            <h1 className="font-serif text-2xl sm:text-3xl text-[#1F1A18] font-normal">
+              {tab === 'login' ? 'Welcome Back' : 'Create Your Account'}
+            </h1>
+            <p className="text-xs text-[#8A7F7A] mt-1 font-light">
+              {tab === 'login'
+                ? 'Sign in with your email or use quick access below.'
+                : 'Join Sleek & Polish to track orders and save custom sizes.'}
+            </p>
+          </div>
 
+          {/* Tab Switcher */}
+          <div className="grid grid-cols-2 p-1 bg-[#FAF8F6] rounded-2xl border border-[#E8DDD7]">
             <button
-              type="submit"
-              disabled={loading}
-              className="w-full bg-[#1F1A18] hover:bg-[#C5A059] text-white py-3.5 rounded-full font-semibold text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-colors shadow-md disabled:opacity-50"
+              type="button"
+              onClick={() => {
+                setTab('login');
+                setError(null);
+              }}
+              className={`py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+                tab === 'login' ? 'bg-[#1F1A18] text-white shadow-sm' : 'text-[#8A7F7A]'
+              }`}
             >
-              <span>{loading ? 'Signing In...' : 'Sign In'}</span>
-              <ArrowRight className="w-4 h-4" />
+              Sign In
             </button>
-          </form>
-        ) : (
-          /* Register Form */
-          <form onSubmit={handleRegister} className="space-y-4">
-            <div>
-              <label className="text-xs font-semibold text-[#1F1A18] block mb-1">Full Name</label>
-              <div className="relative">
-                <input
-                  type="text"
-                  required
-                  placeholder="Priya Sharma"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className="w-full bg-[#FAF8F6] border border-[#E8DDD7] rounded-xl px-4 py-2.5 pl-10 text-xs text-[#1F1A18] focus:border-[#C5A059] outline-none"
-                />
-                <User className="w-4 h-4 text-[#8A7F7A] absolute left-3.5 top-1/2 -translate-y-1/2" />
-              </div>
-            </div>
-
-            <div>
-              <label className="text-xs font-semibold text-[#1F1A18] block mb-1">Email Address</label>
-              <div className="relative">
-                <input
-                  type="email"
-                  required
-                  placeholder="priya@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-[#FAF8F6] border border-[#E8DDD7] rounded-xl px-4 py-2.5 pl-10 text-xs text-[#1F1A18] focus:border-[#C5A059] outline-none"
-                />
-                <Mail className="w-4 h-4 text-[#8A7F7A] absolute left-3.5 top-1/2 -translate-y-1/2" />
-              </div>
-            </div>
-
-            <div>
-              <label className="text-xs font-semibold text-[#1F1A18] block mb-1">Phone / WhatsApp</label>
-              <div className="relative">
-                <input
-                  type="tel"
-                  placeholder="+91 98765 43210"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  className="w-full bg-[#FAF8F6] border border-[#E8DDD7] rounded-xl px-4 py-2.5 pl-10 text-xs text-[#1F1A18] focus:border-[#C5A059] outline-none"
-                />
-                <Phone className="w-4 h-4 text-[#8A7F7A] absolute left-3.5 top-1/2 -translate-y-1/2" />
-              </div>
-            </div>
-
-            <div>
-              <label className="text-xs font-semibold text-[#1F1A18] block mb-1">Password</label>
-              <div className="relative">
-                <input
-                  type="password"
-                  required
-                  placeholder="Create a password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-[#FAF8F6] border border-[#E8DDD7] rounded-xl px-4 py-2.5 pl-10 text-xs text-[#1F1A18] focus:border-[#C5A059] outline-none"
-                />
-                <Lock className="w-4 h-4 text-[#8A7F7A] absolute left-3.5 top-1/2 -translate-y-1/2" />
-              </div>
-            </div>
-
             <button
-              type="submit"
-              disabled={loading}
-              className="w-full bg-[#1F1A18] hover:bg-[#C5A059] text-white py-3.5 rounded-full font-semibold text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-colors shadow-md disabled:opacity-50"
+              type="button"
+              onClick={() => {
+                setTab('register');
+                setError(null);
+              }}
+              className={`py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+                tab === 'register' ? 'bg-[#1F1A18] text-white shadow-sm' : 'text-[#8A7F7A]'
+              }`}
             >
-              <span>{loading ? 'Creating Account...' : 'Create Account'}</span>
-              <ArrowRight className="w-4 h-4" />
+              Register
             </button>
-          </form>
-        )}
+          </div>
 
-        {/* Demo Quick Admin Credential Button */}
-        <div className="pt-4 border-t border-[#E8DDD7] text-center">
-          <button
-            type="button"
-            onClick={handleAutofillAdmin}
-            className="text-[11px] text-[#C5A059] hover:underline font-semibold"
-          >
-            Click here to Auto-Fill Admin Login (`admin@sleekpolishbyish.com`)
-          </button>
+          {/* Error / Success Alerts */}
+          {error && (
+            <div className="p-3.5 bg-red-50 border border-red-200 text-red-700 rounded-xl flex items-center gap-2 text-xs">
+              <AlertCircle className="w-4 h-4 flex-shrink-0" />
+              <span>{error}</span>
+            </div>
+          )}
+
+          {successMsg && (
+            <div className="p-3.5 bg-green-50 border border-green-200 text-green-700 rounded-xl flex items-center gap-2 text-xs">
+              <Check className="w-4 h-4 flex-shrink-0" />
+              <span>{successMsg}</span>
+            </div>
+          )}
+
+          {/* Forms */}
+          {tab === 'login' ? (
+            <form onSubmit={handleLogin} className="space-y-4">
+              <div>
+                <label className="text-xs font-semibold text-[#1F1A18] block mb-1">Email Address</label>
+                <div className="relative">
+                  <input
+                    type="email"
+                    required
+                    placeholder="you@example.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="w-full bg-[#FAF8F6] border border-[#E8DDD7] rounded-xl px-4 py-2.5 pl-10 text-xs text-[#1F1A18] focus:border-[#C5A059] outline-none"
+                  />
+                  <Mail className="w-4 h-4 text-[#8A7F7A] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                </div>
+              </div>
+
+              <div>
+                <label className="text-xs font-semibold text-[#1F1A18] block mb-1">Password</label>
+                <div className="relative">
+                  <input
+                    type="password"
+                    required
+                    placeholder="••••••••"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="w-full bg-[#FAF8F6] border border-[#E8DDD7] rounded-xl px-4 py-2.5 pl-10 text-xs text-[#1F1A18] focus:border-[#C5A059] outline-none"
+                  />
+                  <Lock className="w-4 h-4 text-[#8A7F7A] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-[#1F1A18] hover:bg-[#C5A059] text-white py-3.5 rounded-full font-semibold text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-colors shadow-md disabled:opacity-50 cursor-pointer"
+              >
+                <span>{loading ? 'Signing In...' : 'Sign In'}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </form>
+          ) : (
+            <form onSubmit={handleRegister} className="space-y-4">
+              <div>
+                <label className="text-xs font-semibold text-[#1F1A18] block mb-1">Full Name</label>
+                <div className="relative">
+                  <input
+                    type="text"
+                    required
+                    placeholder="Priya Sharma"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="w-full bg-[#FAF8F6] border border-[#E8DDD7] rounded-xl px-4 py-2.5 pl-10 text-xs text-[#1F1A18] focus:border-[#C5A059] outline-none"
+                  />
+                  <User className="w-4 h-4 text-[#8A7F7A] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                </div>
+              </div>
+
+              <div>
+                <label className="text-xs font-semibold text-[#1F1A18] block mb-1">Email Address</label>
+                <div className="relative">
+                  <input
+                    type="email"
+                    required
+                    placeholder="priya@example.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="w-full bg-[#FAF8F6] border border-[#E8DDD7] rounded-xl px-4 py-2.5 pl-10 text-xs text-[#1F1A18] focus:border-[#C5A059] outline-none"
+                  />
+                  <Mail className="w-4 h-4 text-[#8A7F7A] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                </div>
+              </div>
+
+              <div>
+                <label className="text-xs font-semibold text-[#1F1A18] block mb-1">Phone</label>
+                <div className="relative">
+                  <input
+                    type="tel"
+                    placeholder="+91 98765 43210"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    className="w-full bg-[#FAF8F6] border border-[#E8DDD7] rounded-xl px-4 py-2.5 pl-10 text-xs text-[#1F1A18] focus:border-[#C5A059] outline-none"
+                  />
+                  <Phone className="w-4 h-4 text-[#8A7F7A] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                </div>
+              </div>
+
+              <div>
+                <label className="text-xs font-semibold text-[#1F1A18] block mb-1">Password</label>
+                <div className="relative">
+                  <input
+                    type="password"
+                    required
+                    placeholder="Create a password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="w-full bg-[#FAF8F6] border border-[#E8DDD7] rounded-xl px-4 py-2.5 pl-10 text-xs text-[#1F1A18] focus:border-[#C5A059] outline-none"
+                  />
+                  <Lock className="w-4 h-4 text-[#8A7F7A] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-[#1F1A18] hover:bg-[#C5A059] text-white py-3.5 rounded-full font-semibold text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-colors shadow-md disabled:opacity-50 cursor-pointer"
+              >
+                <span>{loading ? 'Creating Account...' : 'Create Account'}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </form>
+          )}
+
+          {/* Split Quick-Access Buttons */}
+          <div className="space-y-3 pt-2">
+            <div className="relative flex items-center justify-center">
+              <div className="border-t border-[#E8DDD7] w-full" />
+              <span className="bg-white px-3 text-[10px] font-semibold uppercase tracking-widest text-[#8A7F7A] whitespace-nowrap">
+                Or Quick Fill
+              </span>
+              <div className="border-t border-[#E8DDD7] w-full" />
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={handleAutofillCustomer}
+                className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-[#E8DDD7] bg-[#FAF8F6] hover:border-[#C5A059] text-xs font-medium text-[#1F1A18] transition-colors cursor-pointer"
+              >
+                <User className="w-3.5 h-3.5 text-[#C5A059]" />
+                <span>Demo Customer</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleAutofillAdmin}
+                className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-[#E8DDD7] bg-[#FAF8F6] hover:border-[#C5A059] text-xs font-medium text-[#1F1A18] transition-colors cursor-pointer"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 text-[#C5A059]" />
+                <span>Admin Fill</span>
+              </button>
+            </div>
+          </div>
         </div>
-
       </div>
     </div>
   );
