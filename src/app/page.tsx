@@ -8,6 +8,7 @@ import { PortfolioPreview } from '@/components/home/PortfolioPreview';
 import { BookingBanner } from '@/components/home/BookingBanner';
 import { BrandStory } from '@/components/home/BrandStory';
 import { TrustPillars } from '@/components/home/TrustPillars';
+import { FaqSection } from '@/components/home/FaqSection';
 import { InstagramFeed } from '@/components/home/InstagramFeed';
 
 export const revalidate = 60; // ISR cache revalidation
@@ -62,7 +63,10 @@ export default async function HomePage() {
       {/* 8. 4-Column Luxury Trust Pillars */}
       <TrustPillars />
 
-      {/* 9. Live Instagram Feed Strip */}
+      {/* 9. Tabbed FAQ by Category */}
+      <FaqSection />
+
+      {/* 10. Live Instagram Feed Strip */}
       <InstagramFeed />
     </div>
   );
