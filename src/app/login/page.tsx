@@ -108,47 +108,14 @@ export default function LoginPage() {
         </Link>
       </div>
       <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 bg-white rounded-3xl overflow-hidden border border-[#E8DDD7] shadow-2xl">
-        {/* Left Split Editorial Panel (Desktop) */}
-        <div className="hidden lg:flex lg:col-span-6 relative flex-col justify-between p-10 bg-[#1F1A18] text-white overflow-hidden">
-          {/* Background Nail Photography */}
+        {/* Left Split Photo Panel (Desktop) */}
+        <div className="hidden lg:block lg:col-span-6 relative bg-[#F3E8E2] overflow-hidden min-h-[540px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/products/nails11.1.jpg"
             alt="Sleek & Polish handcrafted press-on nails"
-            className="absolute inset-0 w-full h-full object-cover opacity-55"
+            className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1F1A18] via-[#1F1A18]/55 to-[#1F1A18]/35" />
-
-          <div className="relative z-10 flex items-center justify-between">
-            <Link href="/" className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 text-[10px] font-bold uppercase tracking-[0.22em] text-[#E6C78B]">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Sleek Polish Club</span>
-            </Link>
-          </div>
-
-          <div className="relative z-10 space-y-5">
-            <h2 className="font-serif text-4xl font-normal leading-tight text-white">
-              Wearable Nail Couture,{' '}
-              <span className="italic font-light text-[#E6C78B]">Tailored to You.</span>
-            </h2>
-            <p className="text-sm text-white/80 font-light leading-relaxed max-w-md">
-              Sign in to track your handcrafted orders, save your favorite nail sets, and keep your custom millimeter measurements ready.
-            </p>
-            <div className="pt-3 border-t border-white/15 grid grid-cols-3 gap-3 text-xs text-white/85">
-              <div>
-                <p className="font-semibold text-[#E6C78B]">3x</p>
-                <p className="text-[11px] text-white/70">Reusable Gel</p>
-              </div>
-              <div>
-                <p className="font-semibold text-[#E6C78B]">mm Fit</p>
-                <p className="text-[11px] text-white/70">Custom Sizing</p>
-              </div>
-              <div>
-                <p className="font-semibold text-[#E6C78B]">SLEEK10</p>
-                <p className="text-[11px] text-white/70">10% First Set</p>
-              </div>
-            </div>
-          </div>
         </div>
 
         {/* Right Split Auth Form Panel */}
