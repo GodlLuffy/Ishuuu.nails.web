@@ -2,9 +2,8 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Mail, Phone, Heart, ArrowUpRight, ShieldCheck, Sparkles, Send } from 'lucide-react';
+import { Mail, Heart, ArrowUpRight, ShieldCheck, Sparkles, Send } from 'lucide-react';
 import { InstagramIcon } from '@/components/icons/InstagramIcon';
-import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon';
 import { YouTubeIcon } from '@/components/icons/YouTubeIcon';
 
 export function Footer() {
@@ -23,27 +22,9 @@ export function Footer() {
                 className="h-10 w-auto max-w-[190px] object-contain brightness-100 hover:opacity-90 transition-opacity"
               />
             </Link>
-            <p className="text-xs text-white/70 leading-relaxed mb-4 font-light">
+            <p className="text-xs text-white/70 leading-relaxed mb-5 font-light">
               Luxury salon-finish press-on nails, custom bridal sets, and nourishing nail care handcrafted with precision by Ish. Wearable art tailored to your fingertips.
             </p>
-            <div className="mb-5 space-y-1.5 text-xs text-white/80">
-              <a
-                href="tel:+919322118970"
-                className="flex items-center gap-2 hover:text-[#C5A059] transition-colors"
-              >
-                <Phone className="w-3.5 h-3.5 text-[#C5A059]" />
-                <span className="font-medium">+91 93221 18970</span>
-              </a>
-              <a
-                href="https://wa.me/919322118970?text=Hi%20Ish!%20I%20am%20interested%20in%20custom%20press-on%20nails%20from%20Sleek%20Polish."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-[#25D366] hover:underline transition-colors"
-              >
-                <WhatsAppIcon className="w-3.5 h-3.5" />
-                <span>WhatsApp: 93221 18970</span>
-              </a>
-            </div>
             <div className="flex items-center space-x-3">
               <a
                 href="https://www.instagram.com/sleekpolishbyish?utm_source=ig_web_button_share_sheet&bqrl=ZDNlZDc0MzIxNw=="
@@ -53,15 +34,6 @@ export function Footer() {
                 aria-label="Instagram"
               >
                 <InstagramIcon className="w-4 h-4" />
-              </a>
-              <a
-                href="https://wa.me/919322118970?text=Hi%20Ish!%20I%20am%20interested%20in%20custom%20press-on%20nails%20from%20Sleek%20Polish."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-[#25D366]/20 hover:bg-[#25D366] text-white flex items-center justify-center transition-colors"
-                aria-label="WhatsApp"
-              >
-                <WhatsAppIcon className="w-4 h-4" />
               </a>
               <a
                 href="https://www.youtube.com/@Sleekpolish29"
@@ -198,18 +170,6 @@ export function Footer() {
           </div>
         </div>
       </div>
-
-      {/* Floating WhatsApp Action Button with Authentic WhatsApp Logo */}
-      <a
-        href="https://wa.me/919322118970?text=Hi%20Ish!%20I'd%20love%20to%20order%20or%20inquire%20about%20custom%20press-on%20nails."
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white shadow-2xl transition-all duration-300 hover:scale-110 flex items-center justify-center z-50 cursor-pointer"
-        aria-label="Chat with Ish on WhatsApp"
-        title="Chat on WhatsApp"
-      >
-        <WhatsAppIcon className="w-7 h-7" />
-      </a>
     </footer>
   );
 }

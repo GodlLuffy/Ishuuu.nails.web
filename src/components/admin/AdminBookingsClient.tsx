@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import { Calendar, Video, CheckCircle2, XCircle, Clock, MessageCircle, Phone, Mail } from 'lucide-react';
-import { getWhatsAppLink } from '@/lib/utils';
 
 export function AdminBookingsClient({ initialBookings }: { initialBookings: any[] }) {
   const [bookings, setBookings] = useState(initialBookings);
@@ -115,13 +114,9 @@ export function AdminBookingsClient({ initialBookings }: { initialBookings: any[
                 </select>
 
                 <a
-                  href={getWhatsAppLink(
-                    `Hi ${b.name}! This is Ish from Sleek Polish regarding your ${isStudio ? 'Studio Appointment' : 'Video Consultation'} (${b.confirmationId}).`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-[#25D366] hover:bg-[#20ba5a] text-white p-2.5 rounded-xl flex items-center justify-center transition-colors"
-                  aria-label="Message Client on WhatsApp"
+                  href={`mailto:${b.email}?subject=${encodeURIComponent(`Sleek Polish Booking (${b.confirmationId})`)}`}
+                  className="bg-[#1F1A18] hover:bg-[#C5A059] text-white p-2.5 rounded-xl flex items-center justify-center transition-colors"
+                  aria-label="Email Client"
                 >
                   <MessageCircle className="w-4 h-4" />
                 </a>

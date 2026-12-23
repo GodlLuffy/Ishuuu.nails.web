@@ -16,7 +16,7 @@ import {
   ArrowRight,
   ShieldCheck
 } from 'lucide-react';
-import { SERVICES, getWhatsAppLink } from '@/lib/utils';
+import { SERVICES } from '@/lib/utils';
 
 export function BookingClient() {
   const searchParams = useSearchParams();
@@ -136,18 +136,16 @@ export function BookingClient() {
               )}
             </div>
 
-            {/* Direct WhatsApp Confirmation Button */}
+            {/* Instagram Follow / DM Button */}
             <div className="max-w-md mx-auto space-y-3 pt-2">
               <a
-                href={getWhatsAppLink(
-                  `Hi Ish! I just booked a ${confirmedBooking.bookingType === 'STUDIO' ? 'Studio Appointment' : 'Video Consultation'}.\nBooking ID: ${confirmedBooking.confirmationId}\nName: ${confirmedBooking.name}\nDate: ${confirmedBooking.preferredDate || 'N/A'}\nTime: ${confirmedBooking.preferredTime || 'N/A'}\nNotes: ${confirmedBooking.notes || 'None'}`
-                )}
+                href="https://www.instagram.com/sleekpolishbyish"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full bg-[#25D366] hover:bg-[#20ba5a] text-white py-4 rounded-full font-semibold text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-lg transition-colors"
+                className="w-full bg-[#1F1A18] hover:bg-[#C5A059] text-white py-4 rounded-full font-semibold text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-lg transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
-                <span>Confirm Instantly On WhatsApp</span>
+                <span>Message Ish on Instagram</span>
               </a>
 
               <button

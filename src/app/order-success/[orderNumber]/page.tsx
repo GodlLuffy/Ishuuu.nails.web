@@ -96,16 +96,6 @@ export default async function OrderSuccessPage({ params }: Props) {
               <span>Track Your Order</span>
             </Link>
 
-            <a
-              href={`https://wa.me/919322118970?text=Hi%20Ish!%20I%20just%20placed%20order%20${order.orderNumber}%20and%20wanted%20to%20connect.`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto bg-[#25D366] hover:bg-[#20ba5a] text-white px-6 py-3.5 rounded-full text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors shadow-md"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span>Connect on WhatsApp</span>
-            </a>
-
             <Link
               href="/shop"
               className="w-full sm:w-auto border border-[#E8DDD7] hover:border-[#1F1A18] text-[#1F1A18] px-6 py-3.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors"

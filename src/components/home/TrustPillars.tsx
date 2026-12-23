@@ -19,8 +19,8 @@ const PILLARS = [
   },
   {
     icon: MessageCircle,
-    title: 'Direct WhatsApp Support',
-    description: 'Chat 1-on-1 with Ish (+91 93221 18970) for styling, sizing advice, and custom sets.',
+    title: 'Direct Styling Support',
+    description: 'Connect 1-on-1 with Ish on Instagram (@sleekpolishbyish) for styling, sizing advice, and custom sets.',
   },
 ];
 

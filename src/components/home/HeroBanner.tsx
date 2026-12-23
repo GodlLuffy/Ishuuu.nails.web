@@ -45,17 +45,6 @@ export function HeroBanner() {
               <Button href="/portfolio" variant="secondary">
                 <span>View Full Portfolio</span>
               </Button>
-
-              <a
-                href="https://wa.me/919322118970?text=Hi%20Ish!%20I%20am%20inquiring%20about%20custom%20press-on%20nails."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#25D366] text-white text-xs font-semibold tracking-[0.14em] uppercase hover:bg-[#20ba59] transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5 cursor-pointer"
-                title="Chat with Ish on WhatsApp"
-              >
-                <WhatsAppIcon className="w-4 h-4" />
-                <span>WhatsApp</span>
-              </a>
             </div>
 
             {/* Mini Trust Row */}

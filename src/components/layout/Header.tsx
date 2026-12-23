@@ -13,16 +13,13 @@ import {
   Menu, 
   X, 
   Sparkles,
-  ArrowRight,
-  Phone
+  ArrowRight
 } from 'lucide-react';
-import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon';
 
 const ANNOUNCEMENTS = [
   '✨ 5% OFF on all PREPAID Orders (Auto-Applied)',
   '💖 Use Code SLEEK10 for 10% OFF your first set',
   '✈️ Pan-India & Worldwide Fast Shipping Available',
-  '📞 Custom Nails & WhatsApp Support: +91 93221 18970',
   '💅 Handcrafted Luxury Press-On Nails by Ish (@sleekpolishbyish)'
 ];
 
@@ -136,13 +133,13 @@ export function Header() {
       <header className="sticky top-0 z-50 w-full bg-[#FAF8F6]/95 backdrop-blur-md border-b border-[#E8DFD8] transition-all duration-300">
         
         {/* Row 1: Balanced 3-Column Luxury Brand Identity Bar */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 grid grid-cols-3 items-center">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 grid grid-cols-[1fr_auto_1fr] md:grid-cols-3 items-center gap-2">
           
           {/* Left Column: Mobile Hamburger (mobile) or Search Trigger (desktop) */}
           <div className="flex items-center justify-start gap-3">
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="md:hidden text-[#1F1A18] hover:text-[#C5A059] p-2 -ml-2 transition-colors focus:outline-none"
+              className="md:hidden text-[#1F1A18] hover:text-[#C5A059] p-1.5 -ml-1.5 transition-colors focus:outline-none"
               aria-label="Open Mobile Menu"
             >
               <Menu className="w-6 h-6" />
@@ -166,17 +163,17 @@ export function Header() {
               <img
                 src="/images/logo.png"
                 alt="Sleek & Polish by Ish"
-                className="h-10 sm:h-12 md:h-13 w-auto max-w-[200px] sm:max-w-[240px] object-contain transition-transform duration-300 group-hover:scale-105"
+                className="h-9 sm:h-12 md:h-13 w-auto max-w-[140px] sm:max-w-[240px] object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </Link>
           </div>
 
           {/* Right Column: Account, Wishlist, Cart Drawer evenly spaced */}
-          <div className="flex items-center justify-end gap-4 sm:gap-5 text-[#1F1A18]">
+          <div className="flex items-center justify-end gap-1 sm:gap-5 text-[#1F1A18]">
             {/* Mobile Search Icon */}
             <button
               onClick={() => setSearchOpen(true)}
-              className="md:hidden p-1.5 hover:text-[#C5A059] transition-colors"
+              className="md:hidden p-1 sm:p-1.5 hover:text-[#C5A059] transition-colors"
               aria-label="Search"
             >
               <Search className="w-5 h-5" />
@@ -195,7 +192,7 @@ export function Header() {
             {/* Wishlist Drawer Button */}
             <button
               onClick={openWishlist}
-              className="p-1.5 hover:text-[#C5A059] transition-colors relative"
+              className="p-1 sm:p-1.5 hover:text-[#C5A059] transition-colors relative"
               aria-label="Wishlist"
               title="Wishlist"
             >
@@ -210,7 +207,7 @@ export function Header() {
             {/* Cart Drawer Button */}
             <button
               onClick={openCart}
-              className="p-1.5 hover:text-[#C5A059] transition-colors relative flex items-center gap-2 group cursor-pointer"
+              className="p-1 sm:p-1.5 hover:text-[#C5A059] transition-colors relative flex items-center gap-2 group cursor-pointer"
               aria-label="Shopping Cart"
               title="Cart Drawer"
             >
@@ -377,23 +374,14 @@ export function Header() {
             </div>
 
             <div className="pt-5 border-t border-[#E8DDD7] space-y-3">
-              <a
-                href="https://wa.me/919322118970?text=Hi%20Ish!%20I%20am%20inquiring%20about%20custom%20press-on%20nails."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full bg-[#25D366] text-white py-3 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm"
+              <Link
+                href="/book"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full bg-[#1F1A18] hover:bg-[#C5A059] text-white py-3 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition-colors"
               >
-                <WhatsAppIcon className="w-4 h-4" />
-                <span>Chat on WhatsApp</span>
-              </a>
-
-              <a
-                href="tel:+919322118970"
-                className="w-full border border-[#1F1A18] text-[#1F1A18] py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2"
-              >
-                <Phone className="w-3.5 h-3.5" />
-                <span>Call +91 93221 18970</span>
-              </a>
+                <Sparkles className="w-4 h-4" />
+                <span>Book / Consult</span>
+              </Link>
 
               <div className="bg-[#F3E8E2] rounded-xl p-3 text-center space-y-1.5">
                 <p className="text-[11px] text-[#1F1A18] font-medium">Follow Ish</p>

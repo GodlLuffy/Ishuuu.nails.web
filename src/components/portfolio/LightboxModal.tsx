@@ -115,15 +115,13 @@ export function LightboxModal({ item, onClose }: LightboxModalProps) {
                   <span>Shop Matching Set ({item.linkedProduct.name})</span>
                 </Link>
               ) : (
-                <a
-                  href={`https://wa.me/919322118970?text=Hi%20Ish!%20I%20love%20the%20"${encodeURIComponent(item.title)}"%20portfolio%20design%20and%20want%20to%20order%20it.`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full bg-[#25D366]/15 hover:bg-[#25D366] text-[#1F1A18] hover:text-white py-2.5 rounded-full text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+                <Link
+                  href="/book"
+                  onClick={onClose}
+                  className="w-full bg-[#1F1A18] hover:bg-[#C5A059] text-white py-2.5 rounded-full text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
                 >
-                  <WhatsAppIcon className="w-4 h-4" />
-                  <span>Inquire on WhatsApp</span>
-                </a>
+                  <span>Book / Inquire Custom Set</span>
+                </Link>
               )}
             </div>
 

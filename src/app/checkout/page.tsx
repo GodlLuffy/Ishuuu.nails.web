@@ -542,25 +542,18 @@ export default function CheckoutPage() {
               </div>
 
               <p className="text-[11px] text-[#8A7F7A]">
-                Want to place a real custom order with Ish? Tap below to send your selected sets directly on WhatsApp!
+                Want to place a real custom order with Ish? Reach out on Instagram!
               </p>
 
               {/* Actions */}
               <div className="flex flex-col sm:flex-row gap-3 pt-1">
                 <a
-                  href={`https://wa.me/919322118970?text=${encodeURIComponent(
-                    `Hi Ish! I tried ordering on your website (${demoOrderPopup.orderNumber}):\n` +
-                      demoOrderPopup.items
-                        .map((it) => `- ${it.quantity}x ${it.name} (${it.shape}, ${it.length}, Size ${it.size})`)
-                        .join('\n') +
-                      `\nTotal: ${formatPrice(demoOrderPopup.total)}`
-                  )}`}
+                  href="https://www.instagram.com/sleekpolishbyish"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 bg-[#25D366] hover:bg-[#20ba59] text-white py-3.5 px-5 rounded-full text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors shadow-md"
+                  className="flex-1 bg-[#1F1A18] hover:bg-[#C5A059] text-white py-3.5 px-5 rounded-full text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors shadow-md"
                 >
-                  <WhatsAppIcon className="w-4 h-4" />
-                  <span>Order on WhatsApp</span>
+                  <span>Message on Instagram</span>
                 </a>
 
                 {demoOrderPopup.isSavedInDb ? (

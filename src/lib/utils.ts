@@ -18,14 +18,6 @@ export function generateConfirmationId(): string {
   return `BK-${year}-${random}`;
 }
 
-export const BRAND_PHONE = '+91 93221 18970';
-export const BRAND_PHONE_CLEAN = '9322118970';
-export const BRAND_WHATSAPP = '919322118970';
-
-export function getWhatsAppLink(message: string): string {
-  return `https://wa.me/${BRAND_WHATSAPP}?text=${encodeURIComponent(message)}`;
-}
-
 export function cn(...classes: (string | boolean | undefined | null)[]): string {
   return classes.filter(Boolean).join(' ');
 }

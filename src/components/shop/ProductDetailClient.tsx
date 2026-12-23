@@ -474,16 +474,13 @@ export function ProductDetailClient({
                 </button>
               </div>
 
-              {/* Direct WhatsApp Consultation button */}
-              <a
-                href={`https://wa.me/919322118970?text=Hi%20Ish!%20I'm%20interested%20in%20customizing%20the%20"${encodeURIComponent(product.name)}"%20set.`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full bg-[#25D366]/15 hover:bg-[#25D366] text-[#1F1A18] hover:text-white py-2.5 rounded-full text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+              {/* Custom Sizing Consultation Link */}
+              <Link
+                href="/book"
+                className="w-full bg-[#F3E8E2] hover:bg-[#E8DDD7] text-[#1F1A18] py-2.5 rounded-full text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
               >
-                <WhatsAppIcon className="w-4 h-4" />
-                <span>Ask Ish on WhatsApp (93221 18970)</span>
-              </a>
+                <span>Need Custom Sizing? Book a Consultation</span>
+              </Link>
             </div>
 
             {/* Accordions: What's in the Box & Application */}

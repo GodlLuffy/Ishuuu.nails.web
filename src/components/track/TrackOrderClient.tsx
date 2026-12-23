@@ -324,13 +324,13 @@ export function TrackOrderClient() {
 
                 <div className="pt-4 border-t border-[#E8DDD7]">
                   <a
-                    href={`https://wa.me/919322118970?text=Hi%20Ish!%20I%20have%20a%20question%20regarding%20my%20order%20${order.orderNumber}.`}
+                    href="https://www.instagram.com/sleekpolishbyish"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full bg-[#25D366]/15 hover:bg-[#25D366] text-[#1F1A18] hover:text-white py-3 rounded-full text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
+                    className="w-full bg-[#F3E8E2] hover:bg-[#E8DDD7] text-[#1F1A18] py-3 rounded-full text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
                   >
                     <MessageCircle className="w-4 h-4" />
-                    <span>Need Help? WhatsApp +91 93221 18970</span>
+                    <span>Need Help? Message @sleekpolishbyish</span>
                   </a>
                 </div>
               </div>
