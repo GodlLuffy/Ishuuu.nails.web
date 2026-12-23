@@ -30,7 +30,7 @@ const NAV_LINKS = [
   { label: 'Combos', href: '/shop?category=Combo+Kits', match: (p: string, _f: string | null, c: string | null) => p === '/shop' && c === 'Combo Kits' },
   { label: 'Book / Consult', href: '/book', highlight: true, match: (p: string) => p === '/book' },
   { label: 'Track Order', href: '/track', match: (p: string) => p === '/track' },
-  { label: 'About', href: '/portfolio', match: (p: string) => p === '/portfolio' },
+  { label: 'About', href: '/about', match: (p: string) => p === '/about' },
 ];
 
 function DesktopNavLinks() {
@@ -349,7 +349,7 @@ export function Header() {
                   Track Order
                 </Link>
                 <Link
-                  href="/portfolio"
+                  href="/about"
                   onClick={() => setMobileMenuOpen(false)}
                   className="hover:text-[#C5A059] transition-colors py-2 border-b border-[#E8DDD7]/40"
                 >
